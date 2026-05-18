@@ -54,10 +54,10 @@
 
         /* --- Phần bên phải (Nền trắng, có thanh cuộn) --- */
         .right-panel {
-            flex: 1.2; /* Cho bên phải rộng hơn một chút để chứa form */
+            flex: 1.2;
             background-color: white;
             padding: 40px 50px;
-            overflow-y: auto; /* Cho phép cuộn dọc nếu nội dung dài */
+            overflow-y: auto;
         }
         .right-panel::-webkit-scrollbar { width: 8px; }
         .right-panel::-webkit-scrollbar-thumb { background-color: #d1d5da; border-radius: 4px; }
@@ -94,7 +94,7 @@
             border: 1px solid #d1d5da; border-radius: 8px;
             font-size: 14px; color: #24292e; transition: border-color 0.2s;
         }
-        .input-with-icon select { padding-left: 15px; } /* Select không dùng icon trong bài này cho gọn */
+        .input-with-icon select { padding-left: 15px; }
         .input-with-icon input:focus, .input-with-icon select:focus, .input-group textarea:focus {
             outline: none; border-color: #0366d6; box-shadow: 0 0 0 3px rgba(3,102,214,0.1);
         }
@@ -121,248 +121,365 @@
     </style>
 </head>
 <body>
-    <div class="login-container">
-        <div class="left-panel">
-            <div class="logo">
-                <div class="logo-placeholder">P</div>
-                <span>PLATFORM</span>
-            </div>
-            <img src="data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 300' fill='%230d1117'%3E%3Crect width='400' height='300' rx='12' fill='%2324292e'/%3E%3Ctext x='50%25' y='50%25' dominant-baseline='middle' text-anchor='middle' font-family='Arial, sans-serif' font-size='24' fill='white'%3EIllustration Placeholder%3C/text%3E%3C/svg%3E" alt="Illustration" class="illustration">
-            <p>Tham gia mạng lưới kết nối việc làm hàng đầu. Hàng ngàn cơ hội đang chờ đón bạn.</p>
+<div class="login-container">
+    <div class="left-panel">
+        <div class="logo">
+            <div class="logo-placeholder">P</div>
+            <span>PLATFORM</span>
         </div>
+        <img src="data:image/svg+xml;charset=utf-8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 400 300' fill='%230d1117'%3E%3Crect width='400' height='300' rx='12' fill='%2324292e'/%3E%3Ctext x='50%25' y='50%25' dominant-baseline='middle' text-anchor='middle' font-family='Arial, sans-serif' font-size='24' fill='white'%3EIllustration Placeholder%3C/text%3E%3C/svg%3E" alt="Illustration" class="illustration">
+        <p>Tham gia mạng lưới kết nối việc làm hàng đầu. Hàng ngàn cơ hội đang chờ đón bạn.</p>
+    </div>
 
-        <div class="right-panel">
-            <div class="form-container">
+    <div class="right-panel">
+        <div class="form-container">
 
-                <div id="roleSelection">
-                    <h1>TẠO TÀI KHOẢN</h1>
-                    <p class="welcome-text">Bạn muốn tham gia hệ thống với vai trò gì?</p>
+            <div id="roleSelection">
+                <h1>TẠO TÀI KHOẢN</h1>
+                <p class="welcome-text">Bạn muốn tham gia hệ thống với vai trò gì?</p>
 
-                    <div class="role-cards">
-                        <div class="role-card" onclick="showForm('candidate')">
-                            <i class="fas fa-user-graduate"></i>
-                            <h3>Ứng Viên</h3>
-                            <p>Tìm kiếm việc làm</p>
+                <div class="role-cards">
+                    <div class="role-card" onclick="showForm('candidate')">
+                        <i class="fas fa-user-graduate"></i>
+                        <h3>Ứng Viên</h3>
+                        <p>Tìm kiếm việc làm</p>
+                    </div>
+                    <div class="role-card" onclick="showForm('employer')">
+                        <i class="fas fa-building"></i>
+                        <h3>Nhà Tuyển Dụng</h3>
+                        <p>Đăng tin tìm nhân tài</p>
+                    </div>
+                </div>
+
+                <p class="footer-text">Đã có tài khoản? <a href="login.html">Đăng nhập tại đây</a></p>
+            </div>
+
+            <div id="candidateFormSection" class="hidden">
+                <h1>ĐĂNG KÝ ỨNG VIÊN</h1>
+                <p class="welcome-text">Hoàn thiện thông tin cá nhân của bạn</p>
+
+                <form id="candidateForm">
+                    <div class="input-group">
+                        <label>Tên đăng nhập (Username)</label>
+                        <div class="input-with-icon">
+                            <i class="fas fa-user"></i>
+                            <input type="text" id="cand_username" placeholder="Nhập username" required>
                         </div>
-                        <div class="role-card" onclick="showForm('employer')">
-                            <i class="fas fa-building"></i>
-                            <h3>Nhà Tuyển Dụng</h3>
-                            <p>Đăng tin tìm nhân tài</p>
+                    </div>
+                    <div class="input-group">
+                        <label>Email</label>
+                        <div class="input-with-icon">
+                            <i class="fas fa-envelope"></i>
+                            <input type="email" id="cand_email" placeholder="example@email.com" required>
+                        </div>
+                    </div>
+                    <div class="input-group">
+                        <label>Mật khẩu</label>
+                        <div class="input-with-icon">
+                            <i class="fas fa-lock"></i>
+                            <input type="password" id="cand_password" placeholder="Tối thiểu 8 ký tự" required>
+                        </div>
+                    </div>
+                    <div class="input-row">
+                        <div class="input-group">
+                            <label>Giới tính</label>
+                            <div class="input-with-icon">
+                                <select id="cand_gender">
+                                    <option value="MALE">Nam</option>
+                                    <option value="FEMALE">Nữ</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="input-group">
+                            <label>Quốc gia</label>
+                            <div class="input-with-icon">
+                                <select id="cand_country">
+                                    <option value="">-- Chọn Quốc gia --</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="input-group">
+                        <label>Tỉnh / Thành phố hiện tại</label>
+                        <div class="input-with-icon">
+                            <select id="cand_city">
+                                <option value="">-- Chọn Tỉnh/Thành phố --</option>
+                            </select>
                         </div>
                     </div>
 
-                    <p class="footer-text">Đã có tài khoản? <a href="login.html">Đăng nhập tại đây</a></p>
-                </div>
+                    <button type="submit" class="btn-primary">Đăng ký tài khoản</button>
+                    <button type="button" class="btn-secondary" onclick="goBack()">Quay lại chọn vai trò</button>
+                </form>
+            </div>
 
-                <div id="candidateFormSection" class="hidden">
-                    <h1>ĐĂNG KÝ ỨNG VIÊN</h1>
-                    <p class="welcome-text">Hoàn thiện thông tin cá nhân của bạn</p>
+            <div id="employerFormSection" class="hidden">
+                <h1>ĐĂNG KÝ DOANH NGHIỆP</h1>
+                <p class="welcome-text">Thiết lập tài khoản công ty của bạn</p>
 
-                    <form id="candidateForm">
+                <form id="employerForm">
+                    <div class="section-title">1. Tài khoản đại diện</div>
+                    <div class="input-row">
                         <div class="input-group">
-                            <label>Tên đăng nhập (Username)</label>
-                            <div class="input-with-icon">
-                                <i class="fas fa-user"></i>
-                                <input type="text" id="cand_username" placeholder="Nhập username" required>
-                            </div>
+                            <label>Username</label>
+                            <div class="input-with-icon"><input type="text" id="emp_username" required></div>
                         </div>
                         <div class="input-group">
                             <label>Email</label>
-                            <div class="input-with-icon">
-                                <i class="fas fa-envelope"></i>
-                                <input type="email" id="cand_email" placeholder="example@email.com" required>
-                            </div>
+                            <div class="input-with-icon"><input type="email" id="emp_email" required></div>
                         </div>
+                    </div>
+                    <div class="input-row">
                         <div class="input-group">
                             <label>Mật khẩu</label>
+                            <div class="input-with-icon"><input type="password" id="emp_password" required></div>
+                        </div>
+                        <div class="input-group">
+                            <label>Quốc gia</label>
                             <div class="input-with-icon">
-                                <i class="fas fa-lock"></i>
-                                <input type="password" id="cand_password" placeholder="Tối thiểu 8 ký tự" required>
+                                <select id="emp_country">
+                                    <option value="">-- Chọn Quốc gia --</option>
+                                </select>
                             </div>
                         </div>
-                        <div class="input-row">
-                            <div class="input-group">
-                                <label>Giới tính</label>
-                                <div class="input-with-icon">
-                                    <select id="cand_gender">
-                                        <option value="MALE">Nam</option>
-                                        <option value="FEMALE">Nữ</option>
-                                    </select>
-                                </div>
-                            </div>
-                            <div class="input-group">
-                                <label>Quốc gia</label>
-                                <div class="input-with-icon">
-                                    <select id="cand_country">
-                                        <option value="1">Việt Nam</option>
-                                    </select>
-                                </div>
-                            </div>
+                    </div>
+                    <div class="input-group">
+                        <label>Giới tính đại diện</label>
+                        <div class="input-with-icon">
+                            <select id="emp_gender">
+                                <option value="MALE">Nam</option>
+                                <option value="FEMALE">Nữ</option>
+                            </select>
                         </div>
+                    </div>
 
-                        <button type="submit" class="btn-primary">Đăng ký tài khoản</button>
-                        <button type="button" class="btn-secondary" onclick="goBack()">Quay lại chọn vai trò</button>
-                    </form>
-                </div>
-
-                <div id="employerFormSection" class="hidden">
-                    <h1>ĐĂNG KÝ DOANH NGHIỆP</h1>
-                    <p class="welcome-text">Thiết lập tài khoản công ty của bạn</p>
-
-                    <form id="employerForm">
-                        <div class="section-title">1. Tài khoản đại diện</div>
-                        <div class="input-row">
-                            <div class="input-group">
-                                <label>Username</label>
-                                <div class="input-with-icon"><input type="text" id="emp_username" required></div>
-                            </div>
-                            <div class="input-group">
-                                <label>Email</label>
-                                <div class="input-with-icon"><input type="email" id="emp_email" required></div>
-                            </div>
-                        </div>
-                        <div class="input-row">
-                            <div class="input-group">
-                                <label>Mật khẩu</label>
-                                <div class="input-with-icon"><input type="password" id="emp_password" required></div>
-                            </div>
-                            <div class="input-group">
-                                <label>Quốc gia</label>
-                                <div class="input-with-icon">
-                                    <select id="emp_country"><option value="1">Việt Nam</option></select>
-                                </div>
-                            </div>
+                    <div class="section-title">2. Thông tin Công ty & Trụ sở</div>
+                    <div class="input-group">
+                        <label>Tên Công ty</label>
+                        <div class="input-with-icon"><i class="fas fa-building"></i><input type="text" id="comp_name" required></div>
+                    </div>
+                    <div class="input-row">
+                        <div class="input-group">
+                            <label>Mã số thuế</label>
+                            <div class="input-with-icon"><input type="text" id="comp_tax" required></div>
                         </div>
                         <div class="input-group">
-                            <label>Giới tính đại diện</label>
+                            <label>Loại hình</label>
                             <div class="input-with-icon">
-                                <select id="emp_gender"><option value="MALE">Nam</option><option value="FEMALE">Nữ</option></select>
+                                <select id="comp_type">
+                                    <option value="PRODUCT">Product</option>
+                                    <option value="OUTSOURCE">Outsource</option>
+                                </select>
                             </div>
                         </div>
+                    </div>
+                    <div class="input-group">
+                        <label>Quy mô nhân sự</label>
+                        <div class="input-with-icon">
+                            <select id="comp_size">
+                                <option value="SMALL">Nhỏ (1-50)</option>
+                                <option value="MEDIUM">Vừa (51-200)</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="input-group">
+                        <label>Mô tả ngắn</label>
+                        <textarea id="comp_desc" rows="2" placeholder="Giới thiệu về công ty của bạn..."></textarea>
+                    </div>
 
-                        <div class="section-title">2. Thông tin Công ty</div>
+                    <div class="input-group">
+                        <label>Đường/Số nhà (Trụ sở)</label>
+                        <div class="input-with-icon"><input type="text" id="loc_street" required></div>
+                    </div>
+                    <div class="input-row">
                         <div class="input-group">
-                            <label>Tên Công ty</label>
-                            <div class="input-with-icon"><i class="fas fa-building"></i><input type="text" id="comp_name" required></div>
-                        </div>
-                        <div class="input-row">
-                            <div class="input-group">
-                                <label>Mã số thuế</label>
-                                <div class="input-with-icon"><input type="text" id="comp_tax" required></div>
-                            </div>
-                            <div class="input-group">
-                                <label>Loại hình</label>
-                                <div class="input-with-icon">
-                                    <select id="comp_type"><option value="PRODUCT">Product</option><option value="OUTSOURCE">Outsource</option></select>
-                                </div>
-                            </div>
-                        </div>
-                        <div class="input-group">
-                            <label>Quy mô nhân sự</label>
+                            <label>Tỉnh / Thành phố (Trụ sở)</label>
                             <div class="input-with-icon">
-                                <select id="comp_size"><option value="SMALL">Nhỏ (1-50)</option><option value="MEDIUM">Vừa (51-200)</option></select>
+                                <select id="emp_city">
+                                    <option value="">-- Chọn Tỉnh/Thành phố --</option>
+                                </select>
                             </div>
                         </div>
                         <div class="input-group">
-                            <label>Mô tả ngắn</label>
-                            <textarea id="comp_desc" rows="2" placeholder="Giới thiệu về công ty của bạn..."></textarea>
+                            <label>Quận/Huyện (ID tạm thời)</label>
+                            <div class="input-with-icon"><input type="number" id="loc_district" value="1" required></div>
                         </div>
-                        <div class="input-row">
-                            <div class="input-group">
-                                <label>Đường/Số nhà (Trụ sở)</label>
-                                <div class="input-with-icon"><input type="text" id="loc_street" required></div>
-                            </div>
-                            <div class="input-group">
-                                <label>Quận/Huyện (ID)</label>
-                                <div class="input-with-icon"><input type="number" id="loc_district" value="1" required></div>
-                            </div>
-                        </div>
+                    </div>
 
-                        <button type="submit" class="btn-primary" style="margin-top: 15px;">Hoàn tất Đăng ký</button>
-                        <button type="button" class="btn-secondary" onclick="goBack()">Quay lại chọn vai trò</button>
-                    </form>
-                </div>
-
+                    <button type="submit" class="btn-primary" style="margin-top: 15px;">Hoàn tất Đăng ký</button>
+                    <button type="button" class="btn-secondary" onclick="goBack()">Quay lại chọn vai trò</button>
+                </form>
             </div>
+
         </div>
     </div>
+</div>
 
-    <script>
-        function showForm(role) {
-            document.getElementById('roleSelection').classList.add('hidden');
-            if (role === 'candidate') {
-                document.getElementById('candidateFormSection').classList.remove('hidden');
-            } else {
-                document.getElementById('employerFormSection').classList.remove('hidden');
-            }
+<script>
+    // ==========================================
+    // PHẦN 1: LOGIC ẨN/HIỆN GIAO DIỆN (UI)
+    // ==========================================
+    function showForm(role) {
+        document.getElementById('roleSelection').classList.add('hidden');
+        if (role === 'candidate') {
+            document.getElementById('candidateFormSection').classList.remove('hidden');
+        } else {
+            document.getElementById('employerFormSection').classList.remove('hidden');
         }
+    }
 
-        function goBack() {
-            document.getElementById('candidateFormSection').classList.add('hidden');
-            document.getElementById('employerFormSection').classList.add('hidden');
-            document.getElementById('roleSelection').classList.remove('hidden');
-        }
+    function goBack() {
+        document.getElementById('candidateFormSection').classList.add('hidden');
+        document.getElementById('employerFormSection').classList.add('hidden');
+        document.getElementById('roleSelection').classList.remove('hidden');
+    }
 
-        document.addEventListener("DOMContentLoaded", function() {
-            const API_BASE_URL = 'http://127.0.0.1:8000';
+    // ==========================================
+    // PHẦN 2: LOGIC CALL API & SUBMIT FORM
+    // ==========================================
+    document.addEventListener("DOMContentLoaded", function() {
+        const API_BASE_URL = 'http://127.0.0.1:8000';
 
-            // Form Ứng Viên
-            const candidateForm = document.getElementById('candidateForm');
-            if (candidateForm) {
-                candidateForm.addEventListener('submit', function(e) {
-                    e.preventDefault();
-                    const payload = {
-                        username: document.getElementById('cand_username').value,
-                        email: document.getElementById('cand_email').value,
-                        password: document.getElementById('cand_password').value,
-                        gender: document.getElementById('cand_gender').value,
-                        country: parseInt(document.getElementById('cand_country').value)
-                    };
-                    fetch(`${API_BASE_URL}/api/auth/register/candidate/`, {
-                        method: 'POST',
-                        headers: { 'Content-Type': 'application/json' },
-                        body: JSON.stringify(payload)
-                    })
-                    .then(response => {
-                        if(response.status === 201) { alert('Đăng ký Ứng viên thành công!'); window.location.href = 'login.html'; }
-                        else { alert('Lỗi dữ liệu, kiểm tra F12 > Network!'); }
-                    });
-                });
-            }
+        // --- A. TẢI DANH SÁCH QUỐC GIA TỰ ĐỘNG ---
+        function loadCountries() {
+            const API_COUNTRY_URL = `${API_BASE_URL}/api/countries/`;
+            fetch(API_COUNTRY_URL)
+                .then(response => response.json())
+                .then(data => {
+                    console.log("Dữ liệu Quốc gia trả về:", data);
+                    const countryList = Array.isArray(data) ? data : data.results;
+                    if (!Array.isArray(countryList)) return;
 
-            // Form Nhà Tuyển Dụng
-            const employerForm = document.getElementById('employerForm');
-            if (employerForm) {
-                employerForm.addEventListener('submit', function(e) {
-                    e.preventDefault();
-                    const payload = {
-                        username: document.getElementById('emp_username').value,
-                        email: document.getElementById('emp_email').value,
-                        password: document.getElementById('emp_password').value,
-                        gender: document.getElementById('emp_gender').value,
-                        country: parseInt(document.getElementById('emp_country').value),
-                        company: {
-                            name: document.getElementById('comp_name').value,
-                            tax_code: document.getElementById('comp_tax').value,
-                            type: document.getElementById('comp_type').value,
-                            employee_size: document.getElementById('comp_size').value,
-                            description: document.getElementById('comp_desc').value,
-                            country: parseInt(document.getElementById('emp_country').value),
-                            new_locations: [{ label: "HEADQUARTERS", is_primary: true, address_street: document.getElementById('loc_street').value, district: parseInt(document.getElementById('loc_district').value) }]
+                    const candCountrySelect = document.getElementById('cand_country');
+                    const empCountrySelect = document.getElementById('emp_country');
+
+                    if (candCountrySelect) candCountrySelect.innerHTML = '<option value="">-- Chọn Quốc gia --</option>';
+                    if (empCountrySelect) empCountrySelect.innerHTML = '<option value="">-- Chọn Quốc gia --</option>';
+
+                    countryList.forEach(country => {
+                        if (candCountrySelect) {
+                            const opt1 = document.createElement('option');
+                            opt1.value = country.id; opt1.textContent = country.name;
+                            candCountrySelect.appendChild(opt1);
                         }
-                    };
-                    fetch(`${API_BASE_URL}/api/auth/register/employer/`, {
-                        method: 'POST',
-                        headers: { 'Content-Type': 'application/json' },
-                        body: JSON.stringify(payload)
-                    })
-                    .then(response => {
-                        if(response.status === 201) { alert('Đăng ký Nhà tuyển dụng thành công!'); window.location.href = 'login.html'; }
-                        else { alert('Lỗi dữ liệu, kiểm tra F12 > Network!'); }
+                        if (empCountrySelect) {
+                            const opt2 = document.createElement('option');
+                            opt2.value = country.id; opt2.textContent = country.name;
+                            empCountrySelect.appendChild(opt2);
+                        }
                     });
+                })
+                .catch(error => console.error('Lỗi tải danh sách Quốc gia:', error));
+        }
+
+        // --- B. TẢI DANH SÁCH TỈNH THÀNH TỰ ĐỘNG (MỚI THÊM) ---
+        function loadCities() {
+            const API_CITY_URL = `${API_BASE_URL}/api/cities/`;
+            fetch(API_CITY_URL)
+                .then(response => response.json())
+                .then(data => {
+                    console.log("Dữ liệu Tỉnh thành trả về:", data);
+                    // Tự động bóc mảng từ kết quả phân trang của Django (.results) nếu có
+                    const cityList = Array.isArray(data) ? data : data.results;
+                    if (!Array.isArray(cityList)) return;
+
+                    const candCitySelect = document.getElementById('cand_city');
+                    const empCitySelect = document.getElementById('emp_city');
+
+                    if (candCitySelect) candCitySelect.innerHTML = '<option value="">-- Chọn Tỉnh/Thành phố --</option>';
+                    if (empCitySelect) empCitySelect.innerHTML = '<option value="">-- Chọn Tỉnh/Thành phố --</option>';
+
+                    cityList.forEach(city => {
+                        if (candCitySelect) {
+                            const opt1 = document.createElement('option');
+                            opt1.value = city.id; opt1.textContent = city.name;
+                            candCitySelect.appendChild(opt1);
+                        }
+                        if (empCitySelect) {
+                            const opt2 = document.createElement('option');
+                            opt2.value = city.id; opt2.textContent = city.name;
+                            empCitySelect.appendChild(opt2);
+                        }
+                    });
+                })
+                .catch(error => console.error('Lỗi tải danh sách Tỉnh thành:', error));
+        }
+
+        // Kích hoạt nạp dữ liệu từ database khi mở trang web
+        loadCountries();
+        loadCities();
+
+        // --- C. XỬ LÝ GỬI FORM ỨNG VIÊN ---
+        const candidateForm = document.getElementById('candidateForm');
+        if (candidateForm) {
+            candidateForm.addEventListener('submit', function(e) {
+                e.preventDefault();
+                // Lưu ý: Request body gửi lên tuân theo đúng khuôn mẫu dữ liệu của Swagger
+                const payload = {
+                    username: document.getElementById('cand_username').value,
+                    email: document.getElementById('cand_email').value,
+                    password: document.getElementById('cand_password').value,
+                    gender: document.getElementById('cand_gender').value,
+                    country: parseInt(document.getElementById('cand_country').value)
+                };
+                fetch(`${API_BASE_URL}/api/auth/register/candidate/`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(payload)
+                })
+                .then(response => {
+                    if(response.status === 201) {
+                        alert('Đăng ký Ứng viên thành công!');
+                        window.location.href = 'login.html';
+                    } else {
+                        alert('Lỗi dữ liệu, kiểm tra F12 > Network!');
+                    }
                 });
-            }
-        });
-    </script>
+            });
+        }
+
+        // --- D. XỬ LÝ GỬI FORM NHÀ TUYỂN DỤNG ---
+        const employerForm = document.getElementById('employerForm');
+        if (employerForm) {
+            employerForm.addEventListener('submit', function(e) {
+                e.preventDefault();
+                const payload = {
+                    username: document.getElementById('emp_username').value,
+                    email: document.getElementById('emp_email').value,
+                    password: document.getElementById('emp_password').value,
+                    gender: document.getElementById('emp_gender').value,
+                    country: parseInt(document.getElementById('emp_country').value),
+                    company: {
+                        name: document.getElementById('comp_name').value,
+                        tax_code: document.getElementById('comp_tax').value,
+                        type: document.getElementById('comp_type').value,
+                        employee_size: document.getElementById('comp_size').value,
+                        description: document.getElementById('comp_desc').value,
+                        country: parseInt(document.getElementById('emp_country').value),
+                        new_locations: [{
+                            label: "HEADQUARTERS",
+                            is_primary: true,
+                            address_street: document.getElementById('loc_street').value,
+                            district: parseInt(document.getElementById('loc_district').value)
+                        }]
+                    }
+                };
+                fetch(`${API_BASE_URL}/api/auth/register/employer/`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(payload)
+                })
+                .then(response => {
+                    if(response.status === 201) {
+                        alert('Đăng ký Nhà tuyển dụng thành công!');
+                        window.location.href = 'login.html';
+                    } else {
+                        alert('Lỗi dữ liệu, kiểm tra F12 > Network!');
+                    }
+                });
+            });
+        }
+    });
+</script>
 </body>
 </html>
