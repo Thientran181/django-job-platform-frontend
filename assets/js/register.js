@@ -87,6 +87,55 @@
                 .catch(error => console.error('Lỗi tải danh sách Tỉnh thành:', error));
         }
 
+        // Kích hoạt nạp dữ liệu ban đầu
+    loadCountries();
+    loadCities();
+
+    // ==============================================================
+    // THÊM MỚI: LẮNG NGHE SỰ KIỆN CHỌN TỈNH/THÀNH ĐỂ TẢI QUẬN/HUYỆN
+    // ==============================================================
+    const empCitySelect = document.getElementById('emp_city');
+    const locDistrictSelect = document.getElementById('loc_district');
+
+    if (empCitySelect && locDistrictSelect) {
+        empCitySelect.addEventListener('change', function() {
+            const cityId = this.value; // Lấy ID của Tỉnh/Thành vừa được chọn
+
+            // Nếu người dùng chọn lại dòng "-- Chọn Tỉnh/Thành phố --" thì xóa sạch quận huyện
+            if (!cityId) {
+                locDistrictSelect.innerHTML = '<option value="">-- Chọn Quận/Huyện --</option>';
+                return;
+            }
+
+            // Hiện chữ đang tải cho chuyên nghiệp
+            locDistrictSelect.innerHTML = '<option value="">-- Đang tải dữ liệu... --</option>';
+
+            // Gọi API truyền cityId vào đường link
+            fetch(`${API_BASE_URL}/api/cities/${cityId}/districts/`)
+                .then(response => response.json())
+                .then(data => {
+                    const districtList = Array.isArray(data) ? data : data.results;
+
+                    // Reset lại ô chọn
+                    locDistrictSelect.innerHTML = '<option value="">-- Chọn Quận/Huyện --</option>';
+
+                    if (!Array.isArray(districtList)) return;
+
+                    // Đổ dữ liệu Quận/Huyện mới vào
+                    districtList.forEach(district => {
+                        const opt = document.createElement('option');
+                        opt.value = district.id;
+                        opt.textContent = district.name;
+                        locDistrictSelect.appendChild(opt);
+                    });
+                })
+                .catch(error => {
+                    console.error('Lỗi tải danh sách Quận/Huyện:', error);
+                    locDistrictSelect.innerHTML = '<option value="">-- Lỗi tải dữ liệu --</option>';
+                });
+        });
+    }
+
         // Kích hoạt nạp dữ liệu từ database khi mở trang web
         loadCountries();
         loadCities();
